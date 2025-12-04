@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expandable Product Boxes</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fafafa;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 360px;
+    }
+
+    .box {
+        border: 2px solid #ddd;
+        padding: 16px;
+        margin-bottom: 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        background: #fff;
+    }
+
+    .box.active {
+        border-color: #ff4081;
+        background: #ffeaf2;
+    }
+
+    .box-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 18px;
+    }
+
+    .discount {
+        background: #ff4081;
+        color: #fff;
+        padding: 3px 7px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    .content {
+        margin-top: 14px;
+        display: none;
+        animation: fade 0.3s;
+    }
+
+    .active .content {
+        display: block;
+    }
+
+    .row {
+        margin-bottom: 10px;
+    }
+
+    select {
+        padding: 6px;
+        width: 48%;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="box" data-box="1">
+        <div class="box-header">
+            1 Unit <span class="discount">10% Off</span>
+        </div>
+        <div class="content">
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="box" data-box="2">
+        <div class="box-header">
+            2 Unit <span class="discount">20% Off</span>
+        </div>
+        <div class="content">
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="box" data-box="3">
+        <div class="box-header">
+            3 Unit <span class="discount">30% Off</span>
+        </div>
+        <div class="content">
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+            <div class="row">
+                <select>
+                    <option>Size</option><option>S</option><option>M</option><option>L</option>
+                </select>
+                <select>
+                    <option>Color</option><option>Black</option><option>Red</option><option>Blue</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const boxes = document.querySelectorAll(".box");
+
+    boxes.forEach(box => {
+        box.addEventListener("click", () => {
+            boxes.forEach(b => b.classList.remove("active"));
+            box.classList.add("active");
+        });
+    });
+</script>
+
+</body>
+</html>
